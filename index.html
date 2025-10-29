@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotel Room Booking</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f6f8;
+      color: #333;
+    }
+
+    header {
+      background-color: #0d47a1;
+      color: white;
+      text-align: center;
+      padding: 20px 10px;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .date-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    input[type="date"] {
+      padding: 8px 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+
+    button {
+      background-color: #0d47a1;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #1565c0;
+    }
+
+    .summary {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    .room-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .room-card {
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      background: #fafafa;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .room-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .room-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .room-details {
+      padding: 15px;
+    }
+
+    .room-details h3 {
+      margin-top: 0;
+      color: #0d47a1;
+    }
+
+    .room-details p {
+      margin: 6px 0;
+      font-size: 15px;
+    }
+
+    .room-actions {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .room-actions a {
+      text-decoration: none;
+      color: white;
+      background: #43a047;
+      padding: 8px 14px;
+      border-radius: 5px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .room-actions a:hover {
+      background: #388e3c;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+      background: #eee;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Hotel Room Booking</h1>
+  </header>
+
+  <main>
+    <section class="date-section">
+      <label for="checkIn">Check-in:</label>
+      <input type="date" id="checkIn" />
+      <label for="checkOut">Check-out:</label>
+      <input type="date" id="checkOut" />
+      <button id="setDatesBtn">Set Dates</button>
+    </section>
+
+    <div class="summary" id="daysSummary">
+      Please select your check-in and check-out dates.
+    </div>
+
+    <section class="room-container" id="roomContainer"></section>
+  </main>
+
+  <footer>
+    © 2025 Hotel Booking System
+  </footer>
+
+  <!-- ✅ Embedded Room Data (no fetch needed) -->
+  <script>
+    const rooms = [
+      {
+        id: 201,
+        name: "The Executive Suite",
+        dailyRate: 10000,
+        maxGuests: 2,
+        description: "Premium suite with a city view, ideal for short business stays.",
+        contactPrefix: "daily-suite-201",
+        image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800"
+      },
+      {
+        id: 202,
+        name: "Standard Twin Room",
+        dailyRate: 2500,
+        maxGuests: 2,
+        description: "Comfortable room with two single beds. Budget-friendly.",
+        contactPrefix: "daily-twin-202",
+        image: "https://cf.bstatic.com/xdata/images/hotel/max1024x768/763203451.jpg?k=8ed1ff0978ef2800923d044159ca2706e6fc268e7582f6a336d254c056a1c0f6&o=&hp=1"
+      },
+      {
+        id: 203,
+        name: "Family Quad Room",
+        dailyRate: 4500,
+        maxGuests: 4,
+        description: "Spacious room with one queen and two twin beds.",
+        contactPrefix: "daily-quad-203",
+        image: "https://www.gehotels.com/wp-content/uploads/2023/10/FAMILY-ROOM-QUAD.webp"
+      }
+    ];
+  </script>
+
+  <!-- ✅ Logic Script -->
+  <script>
+    const checkInInput = document.getElementById("checkIn");
+    const checkOutInput = document.getElementById("checkOut");
+    const daysSummary = document.getElementById("daysSummary");
+    const roomContainer = document.getElementById("roomContainer");
+    let totalDays = 0;
+
+    function renderRooms() {
+      roomContainer.innerHTML = "";
+      rooms.forEach((room) => {
+        const totalCost = totalDays > 0 ? room.dailyRate * totalDays : 0;
+
+        const roomCard = document.createElement("div");
+        roomCard.className = "room-card";
+        roomCard.innerHTML = `
+          ${room.image ? `<img src="${room.image}" alt="${room.name}">` : ""}
+          <div class="room-details">
+            <h3>${room.name}</h3>
+            <p>${room.description}</p>
+            <p>Rate: ₹${room.dailyRate.toLocaleString()} / night</p>
+            <p>Max Guests: ${room.maxGuests}</p>
+            <p><strong>Total: ${
+              totalDays > 0 ? "₹" + totalCost.toLocaleString() : "—"
+            }</strong></p>
+            <div class="room-actions">
+              <a href="mailto:hotel@example.com?subject=Inquiry: ${
+                room.name
+              }&body=Hello,%0A%0AI would like to inquire about ${
+          room.name
+        } for ${totalDays || "___"} night(s).%0A%0ACheck-in: ${
+          checkInInput.value || "___"
+        }%0ACheck-out: ${checkOutInput.value || "___"}%0A%0AThanks.">Inquire</a>
+
+              <a href="#" onclick="confirmBooking(${room.id})">Confirm</a>
+            </div>
+          </div>
+        `;
+        roomContainer.appendChild(roomCard);
+      });
+    }
+
+    function calculateTotalDays() {
+      const checkInValue = checkInInput.value;
+      const checkOutValue = checkOutInput.value;
+
+      if (!checkInValue || !checkOutValue) {
+        daysSummary.textContent = "Please select both dates.";
+        totalDays = 0;
+        renderRooms();
+        return;
+      }
+
+      const checkIn = new Date(checkInValue);
+      const checkOut = new Date(checkOutValue);
+
+      const timeDiff =
+        Date.UTC(checkOut.getFullYear(), checkOut.getMonth(), checkOut.getDate()) -
+        Date.UTC(checkIn.getFullYear(), checkIn.getMonth(), checkIn.getDate());
+
+      if (timeDiff <= 0) {
+        daysSummary.textContent = "Check-out must be after Check-in.";
+        totalDays = 0;
+        renderRooms();
+        return;
+      }
+
+      totalDays = Math.ceil(timeDiff / (1000 * 3600 * 24));
+      daysSummary.textContent = `Selected stay: ${totalDays} night(s).`;
+
+      localStorage.setItem("checkIn", checkInValue);
+      localStorage.setItem("checkOut", checkOutValue);
+
+      renderRooms();
+    }
+
+    function confirmBooking(roomId) {
+      const room = rooms.find((r) => r.id === roomId);
+      if (!room) return;
+      if (totalDays === 0) {
+        alert("Please select valid check-in and check-out dates first.");
+        return;
+      }
+      alert(
+        `✅ Booking confirmed!\n\nRoom: ${room.name}\nNights: ${totalDays}\nTotal: ₹${(
+          room.dailyRate * totalDays
+        ).toLocaleString()}`
+      );
+    }
+
+    window.addEventListener("load", () => {
+      const savedCheckIn = localStorage.getItem("checkIn");
+      const savedCheckOut = localStorage.getItem("checkOut");
+      if (savedCheckIn) checkInInput.value = savedCheckIn;
+      if (savedCheckOut) checkOutInput.value = savedCheckOut;
+      calculateTotalDays();
+    });
+
+    document.getElementById("setDatesBtn").addEventListener("click", calculateTotalDays);
+    checkInInput.addEventListener("input", calculateTotalDays);
+    checkOutInput.addEventListener("input", calculateTotalDays);
+  </script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+header {
+    background: #007bff;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+#room-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+    justify-content: center;
+}
+
+.room-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    width: 300px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+/* --- Availability Styling --- */
+
+.status-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 0.8em;
+    color: white;
+    text-transform: uppercase;
+}
+
+.available {
+    border-left: 5px solid #28a745; /* Green border for available */
+}
+
+.available .status-badge {
+    background-color: #28a745;
+}
+
+.unavailable {
+    border-left: 5px solid #dc3545; /* Red border for rented */
+    opacity: 0.7; /* Slightly dim rented cards */
+}
+
+.unavailable .status-badge {
+    background-color: #dc3545;
+}
+
+/* --- Card Content Styling --- */
+
+.room-card h2 {
+    margin-top: 0;
+    font-size: 1.5em;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.price {
+    font-size: 1.2em;
+    color: #007bff;
+    font-weight: bold;
+}
+
+.details {
+    font-size: 0.9em;
+    margin-bottom: 20px;
+    min-height: 40px; /* Ensure consistent card height */
+}
+
+.contact-btn {
+    display: block;
+    text-align: center;
+    padding: 10px;
+    background-color: #ffc107;
+    color: #333;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.contact-btn:hover {
+    background-color: #e0a800;
+}
+
+.unavailable .contact-btn {
+    background-color: #6c757d;
+    cursor: not-allowed;
+    pointer-events: none; /* Prevents click on rented rooms */
+    color: #fff;
+}
+/* Add these styles to your existing styles.css */
+
+#date-selector {
+    background: #e9ecef;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 600px;
+    border-radius: 8px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+}
+
+#date-selector input, #date-selector button {
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+#date-selector button {
+    background-color: #28a745;
+    color: white;
+    cursor: pointer;
+    border: none;
+    font-weight: bold;
+}
+
+#days-summary {
+    margin-left: 15px;
+    font-weight: bold;
+    color: #007bff;
+}
+
+.room-card {
+    /* ... keep existing styles for the card container ... */
+    border-left: 5px solid #007bff; /* Use one color since we are not showing 'rented' status */
+}
+
+.rate-info {
+    font-size: 1.2em;
+    color: #007bff;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.cost-summary {
+    background: #fff3cd;
+    padding: 10px;
+    margin: 10px 0 20px;
+    border-radius: 4px;
+    text-align: center;
+}
+
+/* Style for the disabled inquiry button before dates are set */
+.contact-btn.disabled {
+    background-color: #6c757d;
+    cursor: not-allowed;
+    pointer-events: none; 
+    color: #fff;
+    opacity: 0.6;
+}
